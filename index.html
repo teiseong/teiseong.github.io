@@ -37,13 +37,14 @@ document.documentElement.lang=l.toLowerCase().startsWith('ko')?'ko':'en'}
 </div></section>
 <section id="map"><div><h2 data-ko="여기는 어디?">Where am I?</h2>
 <p data-ko="움직이는 로봇은 지도를 만들면서 자신의 위치도 계속 파악해야 합니다. 라이다, 카메라, 모션 데이터를 결합해 위치 추정과 지도 작성을 동시에 수행하는 SLAM을 구현합니다.">A moving robot needs to keep track of its position as it builds a map. I combine LiDAR, camera and motion data for simultaneous localization and mapping, or SLAM.</p>
+<a class="button slam-link" href="/slam/" data-ko="SLAM 현장 사례 보기 ↗">Explore the SLAM project ↗</a>
 <small data-ko="센서 스캔 예시 화면">Illustrative sensor sweep</small></div></section>
 <section id="agent"><div><h2 data-ko="움직이는<br>에이전틱 AI.">Agentic AI<br>in action.</h2>
 <p data-ko="일상적인 지시를 일련의 작업으로 바꾸는 에이전트를 만듭니다. 하드웨어에 연결하기 전에 모든 워크플로를 시뮬레이션에서 검증합니다.">I build agents that turn everyday instructions into a sequence of tasks. I test each workflow in simulation before connecting the agent to hardware.</p>
 <div class="commands" aria-label="Scripted robot demo"><button data-action="come" data-ko="이리 와">Come here</button><button data-action="circle" data-ko="한 바퀴 돌아">Circle me</button></div>
 <small id="status" aria-live="polite">Scripted demo · Choose a command</small></div></section>
 <section id="work"><div><h2 data-ko="주요 작업">Selected work</h2>
-<details open><summary data-ko="농장 자율주행">Farm navigation</summary><p data-ko="현장 작업과 3D 매핑을 위한 SLAM과 자율주행 시스템을 배포했습니다.">I deployed SLAM and autonomous navigation for field work and 3D mapping.</p></details>
+<details open><summary data-ko="3D 매핑과 자율주행">3D mapping and navigation</summary><p data-ko="당진에서 ROS 2 기반 SLAM으로 3D 지도를 만들고 자율주행 시스템을 배포했습니다.">I built a 3D map in Dangjin and deployed ROS 2 navigation in the field.</p><a class="slam-link" style="display:inline-block;color:var(--accent);text-decoration:underline;margin-bottom:12px" href="/slam/" data-ko="센서와 성능 평가 보기 ↗">Sensors and benchmark results ↗</a></details>
 <details><summary data-ko="산업 현장 순찰">Industrial patrol</summary><p data-ko="전역 경로 계획에 제품 태그를 인식하는 PTZ 카메라를 결합했습니다.">I combined global path planning with a pan-tilt-zoom camera that detects product tags.</p></details>
 <details><summary data-ko="에이전틱 로봇 제어">Agentic robot control</summary><p data-ko="에이전트 워크플로, 하드웨어 접근, 실시간 라이다와 카메라 스트리밍을 포함한 자연어 로봇 제어 시스템의 아키텍처를 설계했습니다.">I designed the system architecture for natural-language robot control, including agent workflows, hardware access and real-time LiDAR and camera streaming.</p></details>
 <details><summary data-ko="엣지 비전">Vision on the edge</summary><p data-ko="비전 모델을 FP32에서 INT8, INT16으로 양자화해 메모리 사용량을 줄이고 추론 속도를 높였습니다.">I quantized vision models from FP32 to INT8 and INT16 to reduce memory use and speed up inference.</p></details>
@@ -65,6 +66,7 @@ function setLanguage(l){
   el.dataset.en??=el.innerHTML
   el.innerHTML=ko?el.dataset.ko:el.dataset.en
  }
+ for(const link of document.querySelectorAll('.slam-link')) link.href='/slam/?lang='+l
  document.title=ko?'태성 — 피지컬 AI 엔지니어':'Tai Thai — Physical AI Engineer'
  const b=document.querySelector('.lang')
  b.lang=ko?'en':'ko'
