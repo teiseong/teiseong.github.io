@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CoEgent · Agentic robot control — Tai Thai</title>
+<meta name="description" content="I’m building CoEgent to turn everyday instructions into robot actions. I test behaviors in simulation before running them on hardware.">
+<link rel="stylesheet" href="/work/case.css">
+</head>
+<body>
+<header><a href="/#work" data-ko="← 주요 작업">← Selected work</a><a id="language" href="?lang=ko" lang="ko">한국어</a></header>
+<main>
+<div class="intro">
+<small data-ko="개발 중 / 피지컬 AI">In development / Physical AI</small>
+<h1 data-ko="CoEgent">CoEgent</h1>
+<p data-ko="로봇에게 “이리 와”라고 하면 여기란 어디일까요? 로봇은 지시를 실제 위치와 연결하고, 이동 방법을 정하고, 움직이면서 결과를 확인해야 합니다. CoEgent에서 제가 풀고 있는 문제입니다.">What does “come here” mean to a robot? It has to connect a request to a place, decide how to move, and check what happens as it moves. That’s the kind of problem I’m working on with CoEgent.</p>
+<a href="/#agent" data-ko="로봇 명령 예시 체험하기 ↗">Try the scripted robot demo ↗</a>
+</div>
+<aside class="flow"><span data-ko="지시 해석">Interpret a request</span><b aria-hidden="true">→</b><span data-ko="작업 시뮬레이션">Simulate the task</span><b aria-hidden="true">→</b><span data-ko="실기 검증">Test on hardware</span></aside>
+<section><h2 data-ko="담당 역할">My role</h2><p data-ko="자연어로 로봇을 제어하는 시스템의 아키텍처를 설계했습니다. 에이전트의 작업 로직부터 하드웨어 인터페이스, 실시간 카메라와 라이다 스트리밍까지 담당합니다.">I designed the system architecture for natural-language robot control. My work spans the agent’s task logic, the interface to physical hardware, and live camera and LiDAR streams.</p></section>
+<section><h2 data-ko="개발과 검증 방식">How I learn</h2><p data-ko="하나의 지시에서 출발해 어떤 동작을 성공으로 볼지 먼저 정합니다. 시뮬레이션에서 동작을 구현하고 실제 움직임을 예상 결과와 비교한 뒤 작업 흐름을 다듬어 실물 로봇에서 시험합니다.">I start with one instruction and describe what a successful action would look like. I prototype the behavior in simulation, compare the observed motion with the intended outcome, and refine the task before trying it on a robot.</p></section>
+<section><h2 data-ko="지시에서 동작까지">From words to motion</h2><p data-ko="작업 계획과 하드웨어 접근을 분리해 설계했습니다. 시험할 때 에이전트가 적절한 행동을 선택했는지와 센서가 관측한 환경에서 로봇이 그 행동을 수행할 수 있었는지를 따로 살펴봅니다.">I keep task planning separate from hardware access. That lets me ask two different questions during a test. Did the agent choose an appropriate action? Could the robot execute it given what its sensors observed?</p></section>
+</main>
+<footer><a href="/#work" data-ko="← 주요 작업">← Selected work</a><a href="/work/vision/" data-ko="온디바이스 비전 →">On-device vision →</a></footer>
+<script src="/work/case.js"></script>
+</body>
+</html>

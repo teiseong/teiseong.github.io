@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>On-device vision — Tai Thai</title>
+<meta name="description" content="I converted FP32 vision models to INT8 and INT16 to reduce memory use and speed up inference on onboard computers.">
+<link rel="stylesheet" href="/work/case.css">
+</head>
+<body>
+<header><a href="/#work" data-ko="← 주요 작업">← Selected work</a><a id="language" href="?lang=ko" lang="ko">한국어</a></header>
+<main>
+<div class="intro">
+<small data-ko="모델 최적화 / 엣지 AI">Model optimization / Edge AI</small>
+<h1 data-ko="온디바이스 비전">On-device vision</h1>
+<p data-ko="로봇에서는 여러 프로그램이 한정된 메모리를 공유합니다. 비전 모델의 숫자 표현에 필요한 비트 수를 줄여 다른 기능과 함께 실행할 수 있도록 최적화했습니다.">A robot has a limited memory budget for everything it runs. I worked on shrinking the numerical representation of vision models so inference could share that budget with the rest of the system.</p>
+
+</div>
+<aside class="flow"><span data-ko="FP32 원본">FP32 baseline</span><b aria-hidden="true">→</b><span data-ko="INT16 · INT8">INT16 · INT8</span><b aria-hidden="true">→</b><span data-ko="온보드 추론">Onboard inference</span></aside>
+<section><h2 data-ko="최적화 방법">What I changed</h2><p data-ko="부동소수점 기반 비전 모델을 16비트와 8비트 정수로 양자화했습니다. 변환된 값 하나를 저장하고 옮기는 데 필요한 데이터가 줄어듭니다.">I quantized floating-point vision models to 16-bit and 8-bit integer representations. A smaller representation means less data to store and move for each converted value.</p></section>
+<section><h2 data-ko="비트 수의 의미">What the numbers mean</h2><p data-ko="값 100만 개를 저장하려면 FP32는 4 MB, INT16은 2 MB, INT8은 1 MB가 필요합니다. 이 예시는 값 자체의 용량만 계산합니다. 실행 중에는 중간 결과와 추론 엔진에도 메모리가 필요합니다.">For a million values, the raw storage goes from 4 MB in FP32 to 2 MB in INT16 or 1 MB in INT8. This example counts only the values. A running model also needs memory for intermediate results and the inference engine.</p></section>
+<section><h2 data-ko="정밀도와 성능">The trade-off</h2><p data-ko="정밀도가 낮아지면 예측이 달라질 수 있습니다. 메모리와 처리 시간의 제약을 지키면서도 로봇에 필요한 시각 정보를 제대로 구별할 수 있는지가 중요합니다.">Lower precision can change a prediction. The engineering question is whether the model still sees the details the robot needs while staying within its memory and timing budget.</p></section>
+</main>
+<footer><a href="/#work" data-ko="← 주요 작업">← Selected work</a><a href="/work/teleoperation/" data-ko="로봇 원격 제어 앱 →">Remote robot control apps →</a></footer>
+<script src="/work/case.js"></script>
+</body>
+</html>

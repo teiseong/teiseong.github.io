@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Industrial robot patrol — Tai Thai</title>
+<meta name="description" content="I deployed an autonomous patrol system that pairs route planning with a steerable camera for product tag detection.">
+<link rel="stylesheet" href="/work/case.css">
+</head>
+<body>
+<header><a href="/#work" data-ko="← 주요 작업">← Selected work</a><a id="language" href="?lang=ko" lang="ko">한국어</a></header>
+<main>
+<div class="intro">
+<small data-ko="현장 배포 / 로보틱스">Field deployment / Robotics</small>
+<h1 data-ko="순찰 경로와 카메라의 시야">A route and a line of sight</h1>
+<p data-ko="순찰 로봇이 목적지에 도착해도 카메라에 제품 태그가 제대로 보이지 않으면 점검할 수 없습니다.">Getting a patrol robot to the right place solves half the problem. Its camera also needs a clear view of the tag it came to inspect.</p>
+
+</div>
+<aside class="flow"><span data-ko="경로 계획">Plan the route</span><b aria-hidden="true">→</b><span data-ko="카메라 조준">Aim the camera</span><b aria-hidden="true">→</b><span data-ko="태그 검출">Detect the tag</span></aside>
+<section><h2 data-ko="경로 계획">Navigation</h2><p data-ko="순찰 시스템에 전역 경로 계획을 통합했습니다. 로봇은 계획한 경로를 따라 점검 지점 사이를 이동하고, 카메라는 각 지점에서 점검 대상을 포착합니다.">I integrated global path planning into the patrol system. The planner handles travel between inspection locations, while the camera handles the detail that matters at each location.</p></section>
+<section><h2 data-ko="카메라 제어">Camera control</h2><p data-ko="좌우 회전과 상하 각도 조절, 확대가 가능한 PTZ 카메라를 연동했습니다. 로봇이 더 가까이 이동하지 않아도 카메라 방향과 배율을 조절해 화면에 태그를 크게 담을 수 있습니다.">I integrated a pan–tilt–zoom (PTZ) camera. Panning and tilting change where the camera looks. Zoom changes how much of the frame the tag occupies without requiring the whole robot to move closer.</p></section>
+<section><h2 data-ko="현장 적용 결과">Field outcome</h2><p data-ko="자율주행과 제품 태그 자동 검출을 하나의 시스템으로 현장에 배포했습니다. 태그를 놓쳤을 때는 점검 지점 도착 여부, 영상에 태그가 보이는지, 검출기가 태그를 찾았는지를 나누어 살펴볼 수 있습니다.">I deployed navigation and automated product tag detection together. The distinction matters when diagnosing a missed tag. Did the robot reach the inspection point? Was the tag visible in the image? Did the detector find it?</p></section>
+</main>
+<footer><a href="/#work" data-ko="← 주요 작업">← Selected work</a><a href="/work/coegent/" data-ko="CoEgent · 에이전틱 로봇 제어 →">CoEgent · Agentic robot control →</a></footer>
+<script src="/work/case.js"></script>
+</body>
+</html>

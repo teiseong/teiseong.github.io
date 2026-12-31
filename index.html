@@ -16,6 +16,11 @@ document.documentElement.lang=l.toLowerCase().startsWith('ko')?'ko':'en'}
 <link rel="preload" href="/tai/tee/wave.webp" as="image">
   <script type="module" crossorigin src="/assets/index-BHAgbg1B.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-BVH4Zv-i.css">
+<style>
+.project-link{display:inline-block;color:var(--accent);text-decoration:underline;text-underline-offset:4px;font-size:16px;font-weight:600;padding:4px 0 14px}
+#work details p{max-width:48ch;margin-bottom:4px}
+#work summary{gap:12px}
+</style>
 </head>
 <body>
 <header><a href="#hello" class="name" data-ko="태성<span>.</span>">Tai<span>.</span></a>
@@ -44,12 +49,12 @@ document.documentElement.lang=l.toLowerCase().startsWith('ko')?'ko':'en'}
 <div class="commands" aria-label="Scripted robot demo"><button data-action="come" data-ko="이리 와">Come here</button><button data-action="circle" data-ko="한 바퀴 돌아">Circle me</button></div>
 <small id="status" aria-live="polite">Scripted demo · Choose a command</small></div></section>
 <section id="work"><div><h2 data-ko="주요 작업">Selected work</h2>
-<details open><summary data-ko="3D 매핑과 자율주행">3D mapping and navigation</summary><p data-ko="당진에서 ROS 2 기반 SLAM으로 3D 지도를 만들고 자율주행 시스템을 배포했습니다.">I built a 3D map in Dangjin and deployed ROS 2 navigation in the field.</p><a class="slam-link" style="display:inline-block;color:var(--accent);text-decoration:underline;margin-bottom:12px" href="/slam/" data-ko="센서와 성능 평가 보기 ↗">Sensors and benchmark results ↗</a></details>
-<details><summary data-ko="산업 현장 순찰">Industrial patrol</summary><p data-ko="전역 경로 계획에 제품 태그를 인식하는 PTZ 카메라를 결합했습니다.">I combined global path planning with a pan-tilt-zoom camera that detects product tags.</p></details>
-<details><summary data-ko="에이전틱 로봇 제어">Agentic robot control</summary><p data-ko="에이전트 워크플로, 하드웨어 접근, 실시간 라이다와 카메라 스트리밍을 포함한 자연어 로봇 제어 시스템의 아키텍처를 설계했습니다.">I designed the system architecture for natural-language robot control, including agent workflows, hardware access and real-time LiDAR and camera streaming.</p></details>
-<details><summary data-ko="엣지 비전">Vision on the edge</summary><p data-ko="비전 모델을 FP32에서 INT8, INT16으로 양자화해 메모리 사용량을 줄이고 추론 속도를 높였습니다.">I quantized vision models from FP32 to INT8 and INT16 to reduce memory use and speed up inference.</p></details>
-<details><summary data-ko="로봇 원격 제어 앱">Remote robot apps</summary><p data-ko="실제 로봇을 제어하는 Flutter 앱을 개발해 iOS와 Android에 출시했습니다.">I built and released Flutter apps for controlling physical robots on iOS and Android.</p></details>
-<details><summary data-ko="영어 학습">English learning</summary><p data-ko="단어 암기와 시험 준비를 돕는 AI 기능을 갖춘 풀스택 플랫폼을 만들었습니다.">I built a full-stack platform with AI features for vocabulary practice and exam preparation.</p></details>
+<details open><summary data-ko="3D 매핑과 자율주행">3D mapping and navigation</summary><p data-ko="당진에서 ROS 2 자율주행 시스템을 배포하고, 라이다 서브맵의 겹치는 부분을 정렬해 3D 지도로 합치는 웹 도구를 만들었습니다.">I built a ROS 2 navigation system and a web tool to align overlapping LiDAR submaps into a 3D map in Dangjin.</p><a class="project-link" href="/slam/" data-ko="센서와 성능 평가 보기 ↗">Sensors and benchmark results ↗</a></details>
+<details><summary data-ko="산업 현장 자율 순찰">Industrial robot patrol</summary><p data-ko="전역 경로 계획과 회전·확대가 가능한 카메라를 결합해 제품 태그를 자동으로 검출하는 순찰 시스템을 배포했습니다.">I deployed an autonomous patrol system that pairs route planning with a steerable camera for product tag detection.</p><a class="project-link" href="/work/patrol/" data-ko="프로젝트 자세히 보기 ↗">View project ↗</a></details>
+<details><summary data-ko="CoEgent · 에이전틱 로봇 제어">CoEgent · Agentic robot control</summary><p data-ko="일상 언어로 로봇에 작업을 지시하는 CoEgent를 개발 중입니다. 실제 로봇에 연결하기 전에 시뮬레이션으로 동작을 검증합니다.">I’m building CoEgent to turn everyday instructions into robot actions. I test behaviors in simulation before running them on hardware.</p><a class="project-link" href="/work/coegent/" data-ko="프로젝트 자세히 보기 ↗">View project ↗</a></details>
+<details><summary data-ko="온디바이스 비전">On-device vision</summary><p data-ko="로봇의 컴퓨터에서 메모리 사용량을 줄이고 추론 속도를 높이기 위해 FP32 비전 모델을 INT8과 INT16으로 양자화했습니다.">I converted FP32 vision models to INT8 and INT16 to reduce memory use and speed up inference on onboard computers.</p><a class="project-link" href="/work/vision/" data-ko="프로젝트 자세히 보기 ↗">View project ↗</a></details>
+<details><summary data-ko="로봇 원격 제어 앱">Remote robot control apps</summary><p data-ko="Flutter로 iOS와 Android 앱을 개발하고 미디어 서버와 연동해 로봇 제어 지연 시간을 200 ms 미만으로 줄였습니다.">I built Flutter apps for iOS and Android, connected them to a media server, and achieved robot-control latency under 200 ms.</p><a class="project-link" href="/work/teleoperation/" data-ko="프로젝트 자세히 보기 ↗">View project ↗</a></details>
+<details><summary data-ko="MemCab · AI 기반 어휘 학습">MemCab · AI-based vocabulary learning</summary><p data-ko="창립 멤버이자 기술 리드로서 프런트엔드와 백엔드를 설계하고 읽기, 듣기, AI 사전 기능을 구현했습니다.">As a founding member and tech lead, I designed MemCab’s frontend, backend, and AI features for reading, listening, and dictionary lookup.</p><a class="project-link" href="/work/memcab/" data-ko="프로젝트 자세히 보기 ↗">View project ↗</a></details>
 </div></section>
 <section id="research"><div><h2 data-ko="연구와<br>교육.">Research<br>&amp; teaching.</h2><p data-ko="여러 언어에서 우울증 징후를 탐지하기 위해 딥러닝과 기계 번역을 비교 연구했습니다.">My research compared deep learning and machine translation for detecting signs of depression across languages.</p><p data-ko="컴퓨터공학 전공 학생 33명에게 영상, IoT, AI를 활용한 로봇 원격 제어를 가르쳤습니다. 100개 이상의 팀이 참가한 로봇 AI 챌린지 운영도 도왔습니다.">I taught 33 computer engineering students how to use video, IoT and AI for remote robot control. I also helped run a robot AI challenge for over 100 teams.</p></div></section>
 <section id="tools"><div><h2 data-ko="사용 도구">My toolkit</h2>
@@ -66,7 +71,7 @@ function setLanguage(l){
   el.dataset.en??=el.innerHTML
   el.innerHTML=ko?el.dataset.ko:el.dataset.en
  }
- for(const link of document.querySelectorAll('.slam-link')) link.href='/slam/?lang='+l
+ for(const link of document.querySelectorAll('.slam-link,.project-link')) link.search='?lang='+l
  document.title=ko?'태성 — 피지컬 AI 엔지니어':'Tai Thai — Physical AI Engineer'
  const b=document.querySelector('.lang')
  b.lang=ko?'en':'ko'
@@ -74,5 +79,18 @@ function setLanguage(l){
  b.ariaLabel=ko?'View in English':'한국어로 보기'
 }
 setLanguage(document.documentElement.lang)
+// Keep the expanded project clear of the fixed mobile character.
+for(const row of document.querySelectorAll('#work details')){
+ row.querySelector('summary').addEventListener('click',()=>{
+  if(row.open || !matchMedia('(max-width:760px)').matches) return
+  requestAnimationFrame(()=>{
+   const {top,bottom}=row.getBoundingClientRect()
+   const visibleBottom=innerHeight*.64
+   if(top<72 || bottom>visibleBottom){
+    scrollBy({top:top<72 ? top-72 : Math.min(top-72,bottom-visibleBottom),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})
+   }
+  })
+ })
+}
 </script>
 </body></html>
