@@ -32,6 +32,14 @@ dt{font-size:clamp(28px,3.6vw,42px);line-height:1.1;letter-spacing:-.05em;font-w
 dd{margin:6px 0 0;font-size:16px}
 footer{border-top:1px solid #bfd2ca;padding-bottom:56px}
 @media(max-width:760px){section{display:block;padding:28px 0}section h2{margin-bottom:18px}dl{display:grid;gap:14px}dl div{display:flex;align-items:center;gap:10px}dt{min-width:47%;font-size:clamp(18px,5.7vw,30px)}dd{margin:0;font-size:14px}footer{align-items:start;flex-direction:column}}
+figure{margin:24px 0 0}
+figure svg{display:block;width:100%;background:#103735;border-radius:18px}
+figcaption{font-size:15px;color:#38645c;margin-top:10px}
+.moving{transform-origin:315px 100px}
+@media(prefers-reduced-motion:no-preference){
+.moving{animation:register 7s ease-in-out infinite}
+@keyframes register{0%,14%{transform:translate(33px,-27px) rotate(9deg)}40%{transform:translate(9px,-8px) rotate(3deg)}60%,90%{transform:none}95%{opacity:0}100%{opacity:1;transform:translate(33px,-27px) rotate(9deg)}}
+}
 </style>
 <header><a href="/#map" data-ko="← 태성의 포트폴리오">← Tai Thai</a><a id="language" href="?lang=ko" lang="ko">한국어</a></header>
 <main>
@@ -40,6 +48,20 @@ footer{border-top:1px solid #bfd2ca;padding-bottom:56px}
 <h1 data-ko="로봇이 만든 3D 지도">SLAM in the field</h1>
 <p data-ko="당진 현장에서 ROS 2 기반 SLAM과 자율주행 시스템을 배포했습니다. 로봇이 이동하면서 자신의 위치를 추정하고 주변을 3D 지도로 만들었습니다.">In Dangjin, I deployed a ROS 2 system for autonomous navigation and 3D mapping. As the robot moved, it had to build the map and keep track of its own position at the same time.</p>
 </div>
+<section id="submaps"><h2 data-ko="서브맵을 하나의 지도로">Merging local maps</h2>
+<div><p data-ko="현장 주행 후 라이다 데이터를 처리하는 별도의 웹 도구를 개발했습니다. 주행 데이터를 여러 서브맵으로 나누고, 인접한 서브맵에서 겹치는 부분을 찾아 하나의 3D 지도로 합쳤습니다.">I built a separate web app to process LiDAR data after each run. I split the scans into local maps, found overlapping regions in neighboring maps, and merged them into a single 3D map.</p>
+<p data-ko="겹치는 영역에는 ICP(Iterative Closest Point)를 적용했습니다. 두 점군에서 가까운 점끼리 짝을 짓고, 점 사이의 거리가 줄어들도록 회전과 이동을 반복해 정렬했습니다.">I used Iterative Closest Point (ICP) to align the overlaps. Each iteration paired nearby points across the two scans and adjusted the rotation and translation to bring those pairs closer together.</p>
+<figure>
+<svg viewBox="0 0 560 200" aria-hidden="true">
+<defs><pattern id="dots" patternUnits="userSpaceOnUse" width="20" height="20"><circle cx="10" cy="10" r="1" fill="#40706b"/></pattern></defs>
+<rect width="560" height="200" fill="url(#dots)"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path stroke="#83e3cb" stroke-width="7" stroke-dasharray=".1 9.9" d="M50 145V65H250V105H330V155H220V125H90"/>
+<path class="moving" stroke="#ffbc72" stroke-width="4" stroke-dasharray=".1 9.9" d="M200 65H250V105H330V155H450V105H490V55H370V85"/>
+</g></svg>
+<figcaption data-ko="ICP 정렬 원리 예시입니다. 실제 현장 데이터 대신 가상의 점군 두 개를 사용했습니다.">Illustration of ICP alignment using two synthetic point clouds.</figcaption>
+</figure>
+<p style="margin-top:24px" data-ko="드론 지도와의 정합 분석에 사용한 라이다 서브맵 542개의 위치는 가로 약 270 m, 세로 약 410 m에 걸쳐 분포했습니다. 이 위치 정보만으로는 실제 매핑 면적을 산정할 수 없습니다.">The drone-map registration analysis included 542 LiDAR submaps. Their positions spanned roughly 270 m × 410 m. The positions alone don’t establish how much ground the scans covered.</p></div></section>
 <section><h2 data-ko="센서와 보정">Getting the sensors to agree</h2>
 <div><p data-ko="라이다는 주변 물체까지의 거리를 측정하고 카메라는 장면의 시각 정보를 제공합니다. 관성 측정 장치(IMU)는 가속도와 각속도를 측정합니다.">LiDAR measures distances to surfaces, cameras capture visual detail, and the inertial measurement unit (IMU) measures acceleration and angular velocity.</p>
 <p data-ko="센서의 위치와 방향을 보정해 측정값을 공통 좌표계로 변환했습니다. 카메라와 라이다 사이의 시계 차이도 추정해 영상과 카메라 보정 정보의 타임스탬프를 함께 조정했습니다.">I calibrated the sensors into a common coordinate frame. I also estimated the clock offset between camera and LiDAR and applied the same time correction to each image and its camera calibration message.</p></div></section>
