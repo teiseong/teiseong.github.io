@@ -3,16 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Thai Thanh Tai — Physical AI Engineer</title>
-<meta name="description" content="Thai Thanh Tai is a Physical AI Engineer in Seongnam, South Korea, working across system architecture, robotics and agentic AI.">
+<title>Tai Thai — Physical AI Engineer</title>
+<meta name="description" content="Tai Thai (태성, Thai Thanh Tai) is a Physical AI Engineer in Seongnam, South Korea, working across system architecture, robotics and agentic AI.">
+<script>
+// Language: ?lang= wins, then the last choice, then the browser setting.
+{let l=new URLSearchParams(location.search).get('lang')
+try{l=l||localStorage.lang}catch{}
+l=l||navigator.language||'en'
+document.documentElement.lang=l.toLowerCase().startsWith('ko')?'ko':'en'}
+</script>
 <link rel="preload" href="/tai/font.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/tai/tee/wave.webp" as="image">
-  <script type="module" crossorigin src="/assets/index-U_02mxkE.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-Bcv7yqyD.css">
+  <script type="module" crossorigin src="/assets/index-BHAgbg1B.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-BVH4Zv-i.css">
 </head>
 <body>
-<header><a href="#hello" class="name">Tai<span>.</span></a>
-<nav><a href="#work">Work</a><a href="#research">Research</a><a href="#tools" class="toolsLink">Toolkit</a><a class="contactLink" href="#contact">Contact ↗</a></nav></header>
+<header><a href="#hello" class="name" data-ko="태성<span>.</span>">Tai<span>.</span></a>
+<nav><a href="#work" data-ko="작업">Work</a><a href="#research" data-ko="연구">Research</a><a href="#tools" class="toolsLink" data-ko="도구">Toolkit</a><a class="contactLink" href="#contact" data-ko="연락 ↗">Contact ↗</a><button class="lang" type="button" lang="ko" aria-label="한국어로 보기">한<span>국어</span></button></nav></header>
 <main>
 <div class="stage" aria-hidden="true">
 <canvas id="terrain"></canvas>
@@ -21,32 +28,49 @@
 <div class="companion"><img id="dog" src="/tai/stand.webp" alt=""></div>
 </div>
 <section id="hello"><div>
-<div class="role"><i></i> Physical AI Engineer</div><h1>Thai<br>Thanh Tai<span>.</span></h1>
-<p>I design systems that let AI agents interpret sensor data, plan tasks and control robots.</p>
-<div class="heroActions"><a class="button" href="#work">View my work <span>↘</span></a><a class="email" href="mailto:tai.ththai@gmail.com">Email me ↗</a></div>
-</div><a class="down" href="#practice"><b>↓</b> Scroll to explore</a><div class="local">Seongnam, KR <time></time></div></section>
-<section id="practice"><div><h2>System<br>architecture.</h2>
-<p>I design how sensors, AI agents and apps work together. In robotics, that means connecting live camera and LiDAR data to the software that plans and controls motion.</p>
+<div class="role"><i></i> <bdi data-ko="피지컬 AI 엔지니어">Physical AI Engineer</bdi></div><h1 data-ko="태성<span>.</span>">Tai<br>Thai<span>.</span></h1>
+<p data-ko="AI 에이전트가 센서 데이터를 해석하고, 작업을 계획하고, 로봇을 제어하는 시스템을 설계합니다.">I design systems that let AI agents interpret sensor data, plan tasks and control robots.</p>
+<div class="heroActions"><a class="button" href="#work" data-ko="작업 보기 <span>↘</span>">View my work <span>↘</span></a><a class="email" href="mailto:tai.ththai@gmail.com" data-ko="이메일 보내기 ↗">Email me ↗</a></div>
+</div><a class="down" href="#practice"><b>↓</b> <bdi data-ko="스크롤해서 둘러보기">Scroll to explore</bdi></a><div class="local"><bdi data-ko="성남">Seongnam, KR</bdi> <time></time></div></section>
+<section id="practice"><div><h2 data-ko="시스템<br>아키텍처.">System<br>architecture.</h2>
+<p data-ko="센서, AI 에이전트, 앱이 함께 작동하는 구조를 설계합니다. 로봇에서는 실시간 카메라, 라이다 데이터를 동작을 계획하고 제어하는 소프트웨어와 연결합니다.">I design how sensors, AI agents and apps work together. In robotics, that means connecting live camera and LiDAR data to the software that plans and controls motion.</p>
 </div></section>
-<section id="map"><div><h2>Where am I?</h2>
-<p>A moving robot needs to keep track of its position as it builds a map. I combine LiDAR, camera and motion data for simultaneous localization and mapping, or SLAM.</p>
-<small>Illustrative sensor sweep</small></div></section>
-<section id="agent"><div><h2>Agentic AI<br>in action.</h2>
-<p>I build agents that turn everyday instructions into a sequence of tasks. I test each workflow in simulation before connecting the agent to hardware.</p>
-<div class="commands" aria-label="Scripted robot demo"><button data-action="come">Come here</button><button data-action="circle">Circle me</button></div>
+<section id="map"><div><h2 data-ko="여기는 어디?">Where am I?</h2>
+<p data-ko="움직이는 로봇은 지도를 만들면서 자신의 위치도 계속 파악해야 합니다. 라이다, 카메라, 모션 데이터를 결합해 위치 추정과 지도 작성을 동시에 수행하는 SLAM을 구현합니다.">A moving robot needs to keep track of its position as it builds a map. I combine LiDAR, camera and motion data for simultaneous localization and mapping, or SLAM.</p>
+<small data-ko="센서 스캔 예시 화면">Illustrative sensor sweep</small></div></section>
+<section id="agent"><div><h2 data-ko="움직이는<br>에이전틱 AI.">Agentic AI<br>in action.</h2>
+<p data-ko="일상적인 지시를 일련의 작업으로 바꾸는 에이전트를 만듭니다. 하드웨어에 연결하기 전에 모든 워크플로를 시뮬레이션에서 검증합니다.">I build agents that turn everyday instructions into a sequence of tasks. I test each workflow in simulation before connecting the agent to hardware.</p>
+<div class="commands" aria-label="Scripted robot demo"><button data-action="come" data-ko="이리 와">Come here</button><button data-action="circle" data-ko="한 바퀴 돌아">Circle me</button></div>
 <small id="status" aria-live="polite">Scripted demo · Choose a command</small></div></section>
-<section id="work"><div><h2>Selected work</h2>
-<details open><summary>Farm navigation</summary><p>I deployed SLAM and autonomous navigation for field work and 3D mapping.</p></details>
-<details><summary>Industrial patrol</summary><p>I combined global path planning with a pan-tilt-zoom camera that detects product tags.</p></details>
-<details><summary>Agentic robot control</summary><p>I designed the system architecture for natural-language robot control, including agent workflows, hardware access and real-time LiDAR and camera streaming.</p></details>
-<details><summary>Vision on the edge</summary><p>I quantized vision models from FP32 to INT8 and INT16 to reduce memory use and speed up inference.</p></details>
-<details><summary>Remote robot apps</summary><p>I built and released Flutter apps for controlling physical robots on iOS and Android.</p></details>
-<details><summary>English learning</summary><p>I built a full-stack platform with AI features for vocabulary practice and exam preparation.</p></details>
+<section id="work"><div><h2 data-ko="주요 작업">Selected work</h2>
+<details open><summary data-ko="농장 자율주행">Farm navigation</summary><p data-ko="현장 작업과 3D 매핑을 위한 SLAM과 자율주행 시스템을 배포했습니다.">I deployed SLAM and autonomous navigation for field work and 3D mapping.</p></details>
+<details><summary data-ko="산업 현장 순찰">Industrial patrol</summary><p data-ko="전역 경로 계획에 제품 태그를 인식하는 PTZ 카메라를 결합했습니다.">I combined global path planning with a pan-tilt-zoom camera that detects product tags.</p></details>
+<details><summary data-ko="에이전틱 로봇 제어">Agentic robot control</summary><p data-ko="에이전트 워크플로, 하드웨어 접근, 실시간 라이다와 카메라 스트리밍을 포함한 자연어 로봇 제어 시스템의 아키텍처를 설계했습니다.">I designed the system architecture for natural-language robot control, including agent workflows, hardware access and real-time LiDAR and camera streaming.</p></details>
+<details><summary data-ko="엣지 비전">Vision on the edge</summary><p data-ko="비전 모델을 FP32에서 INT8, INT16으로 양자화해 메모리 사용량을 줄이고 추론 속도를 높였습니다.">I quantized vision models from FP32 to INT8 and INT16 to reduce memory use and speed up inference.</p></details>
+<details><summary data-ko="로봇 원격 제어 앱">Remote robot apps</summary><p data-ko="실제 로봇을 제어하는 Flutter 앱을 개발해 iOS와 Android에 출시했습니다.">I built and released Flutter apps for controlling physical robots on iOS and Android.</p></details>
+<details><summary data-ko="영어 학습">English learning</summary><p data-ko="단어 암기와 시험 준비를 돕는 AI 기능을 갖춘 풀스택 플랫폼을 만들었습니다.">I built a full-stack platform with AI features for vocabulary practice and exam preparation.</p></details>
 </div></section>
-<section id="research"><div><h2>Research<br>&amp; teaching.</h2><p>My research compared deep learning and machine translation for detecting signs of depression across languages.</p><p>I taught 33 computer engineering students how to use video, IoT and AI for remote robot control. I also helped run a robot AI challenge for over 100 teams.</p></div></section>
-<section id="tools"><div><h2>My toolkit</h2>
-<dl><dt>Perception</dt><dd>ROS 2, SLAM, Kalman filtering, TensorFlow, MediaPipe</dd><dt>Simulation</dt><dd>Isaac Sim, CARLA, MuJoCo</dd><dt>Hardware</dt><dd>Go2 EDU, A2, Jetson Orin NX, Raspberry Pi</dd><dt>Software</dt><dd>Python, C++, Dart, TypeScript, Flutter, React Native</dd></dl>
+<section id="research"><div><h2 data-ko="연구와<br>교육.">Research<br>&amp; teaching.</h2><p data-ko="여러 언어에서 우울증 징후를 탐지하기 위해 딥러닝과 기계 번역을 비교 연구했습니다.">My research compared deep learning and machine translation for detecting signs of depression across languages.</p><p data-ko="컴퓨터공학 전공 학생 33명에게 영상, IoT, AI를 활용한 로봇 원격 제어를 가르쳤습니다. 100개 이상의 팀이 참가한 로봇 AI 챌린지 운영도 도왔습니다.">I taught 33 computer engineering students how to use video, IoT and AI for remote robot control. I also helped run a robot AI challenge for over 100 teams.</p></div></section>
+<section id="tools"><div><h2 data-ko="사용 도구">My toolkit</h2>
+<dl><dt data-ko="인지">Perception</dt><dd data-ko="ROS 2, SLAM, 칼만 필터, TensorFlow, MediaPipe">ROS 2, SLAM, Kalman filtering, TensorFlow, MediaPipe</dd><dt data-ko="시뮬레이션">Simulation</dt><dd>Isaac Sim, CARLA, MuJoCo</dd><dt data-ko="하드웨어">Hardware</dt><dd>Go2 EDU, A2, Jetson Orin NX, Raspberry Pi</dd><dt data-ko="소프트웨어">Software</dt><dd>Python, C++, Dart, TypeScript, Flutter, React Native</dd></dl>
 </div></section>
-<section id="contact"><div><h2>Say hello.</h2><p>Seongnam, Gyeonggi-do, South Korea</p><div class="heroActions"><a class="button" href="mailto:tai.ththai@gmail.com">tai.ththai@gmail.com <span>↗</span></a><a class="email" href="https://github.com/teiseong">GitHub ↗</a></div></div><a class="down" href="#hello"><b>↑</b> Back to top</a></section>
+<section id="contact"><div><h2 data-ko="안녕하세요.">Say hello.</h2><p data-ko="대한민국 경기도 성남시">Seongnam, Gyeonggi-do, South Korea</p><div class="heroActions"><a class="button" href="mailto:tai.ththai@gmail.com">tai.ththai@gmail.com <span>↗</span></a><a class="email" href="https://github.com/teiseong">GitHub ↗</a></div></div><a class="down" href="#hello"><b>↑</b> <bdi data-ko="맨 위로">Back to top</bdi></a></section>
 </main>
+<script>
+// Runs before first paint, so Korean visitors never see the English copy flash.
+function setLanguage(l){
+ const ko=l==='ko'
+ document.documentElement.lang=l
+ for(const el of document.querySelectorAll('[data-ko]')){
+  el.dataset.en??=el.innerHTML
+  el.innerHTML=ko?el.dataset.ko:el.dataset.en
+ }
+ document.title=ko?'태성 — 피지컬 AI 엔지니어':'Tai Thai — Physical AI Engineer'
+ const b=document.querySelector('.lang')
+ b.lang=ko?'en':'ko'
+ b.innerHTML=ko?'EN':'한<span>국어</span>'
+ b.ariaLabel=ko?'View in English':'한국어로 보기'
+}
+setLanguage(document.documentElement.lang)
+</script>
 </body></html>
