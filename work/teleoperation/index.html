@@ -6,6 +6,8 @@
 <title>Remote robot control apps — Tai Thai</title>
 <meta name="description" content="I built Flutter apps for iOS and Android, connected them to a media server, and achieved robot-control latency under 200 ms.">
 <link rel="stylesheet" href="/work/case.css">
+<link rel="stylesheet" href="/work/scenes.css">
+<script defer src="/work/scenes.js"></script>
 </head>
 <body>
 <header><a href="/#work" data-ko="← 주요 작업">← Selected work</a><a id="language" href="?lang=ko" lang="ko">한국어</a></header>
@@ -15,6 +17,10 @@
 <h1 data-ko="로봇 원격 제어">Remote robot control</h1>
 <p data-ko="Flutter로 CoPlay와 CoLearn을 설계하고 개발했습니다. 두 앱 모두 스마트폰에서 실물 로봇을 원격으로 조종할 수 있습니다.">I designed and built CoPlay and CoLearn in Flutter. Both put a physical robot under the control of someone using a phone.</p>
 
+</div>
+<div class="scene">
+<canvas width="1800" height="720" role="img" aria-label="A phone joystick sends commands to a robot" data-label-ko="스마트폰 조이스틱으로 로봇을 조종하는 모습" data-scene="teleoperation"></canvas>
+<button type="button" aria-label="Pause animation">Ⅱ</button>
 </div>
 <aside class="flow"><span data-ko="모바일 조작">Mobile controls</span><b aria-hidden="true">→</b><span data-ko="미디어 서버">Media server</span><b aria-hidden="true">→</b><span data-ko="실물 로봇">Physical robot</span></aside>
 <section><h2 data-ko="200 ms 미만">Under 200 ms</h2><p data-ko="회사 미디어 서버에 앱을 연동해 사용자가 실시간 영상을 보면서 로봇에 명령을 보낼 수 있도록 했습니다. 제가 시험한 환경에서 로봇 제어 지연 시간은 200 ms 미만이었습니다.">I connected the mobile controls to my company’s media server so commands could reach the robot while the operator viewed the live feed. Robot-control latency was under 200 ms in the setup I tested.</p></section>

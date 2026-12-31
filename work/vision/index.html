@@ -6,6 +6,8 @@
 <title>On-device vision — Tai Thai</title>
 <meta name="description" content="I converted FP32 vision models to INT8 and INT16 to reduce memory use and speed up inference on onboard computers.">
 <link rel="stylesheet" href="/work/case.css">
+<link rel="stylesheet" href="/work/scenes.css">
+<script defer src="/work/scenes.js"></script>
 </head>
 <body>
 <header><a href="/#work" data-ko="← 주요 작업">← Selected work</a><a id="language" href="?lang=ko" lang="ko">한국어</a></header>
@@ -15,6 +17,10 @@
 <h1 data-ko="온디바이스 비전">On-device vision</h1>
 <p data-ko="로봇에서는 여러 프로그램이 한정된 메모리를 공유합니다. 비전 모델의 숫자 표현에 필요한 비트 수를 줄여 다른 기능과 함께 실행할 수 있도록 최적화했습니다.">A robot has a limited memory budget for everything it runs. I worked on shrinking the numerical representation of vision models so inference could share that budget with the rest of the system.</p>
 
+</div>
+<div class="scene">
+<canvas width="1800" height="720" role="img" aria-label="Bit counts for a single value in FP32, INT16 and INT8." data-label-ko="FP32, INT16, INT8에서 값 하나에 필요한 비트 수 비교" data-scene="vision"></canvas>
+<button type="button" aria-label="Pause animation">Ⅱ</button>
 </div>
 <aside class="flow"><span data-ko="FP32 원본">FP32 baseline</span><b aria-hidden="true">→</b><span data-ko="INT16 · INT8">INT16 · INT8</span><b aria-hidden="true">→</b><span data-ko="온보드 추론">Onboard inference</span></aside>
 <section><h2 data-ko="최적화 방법">What I changed</h2><p data-ko="부동소수점 기반 비전 모델을 16비트와 8비트 정수로 양자화했습니다. 변환된 값 하나를 저장하고 옮기는 데 필요한 데이터가 줄어듭니다.">I quantized floating-point vision models to 16-bit and 8-bit integer representations. A smaller representation means less data to store and move for each converted value.</p></section>

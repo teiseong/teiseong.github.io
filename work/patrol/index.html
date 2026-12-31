@@ -6,6 +6,8 @@
 <title>Industrial robot patrol — Tai Thai</title>
 <meta name="description" content="I deployed an autonomous patrol system that pairs route planning with a steerable camera for product tag detection.">
 <link rel="stylesheet" href="/work/case.css">
+<link rel="stylesheet" href="/work/scenes.css">
+<script defer src="/work/scenes.js"></script>
 </head>
 <body>
 <header><a href="/#work" data-ko="← 주요 작업">← Selected work</a><a id="language" href="?lang=ko" lang="ko">한국어</a></header>
@@ -15,6 +17,10 @@
 <h1 data-ko="순찰 경로와 카메라의 시야">A route and a line of sight</h1>
 <p data-ko="순찰 로봇이 목적지에 도착해도 카메라에 제품 태그가 제대로 보이지 않으면 점검할 수 없습니다.">Getting a patrol robot to the right place solves half the problem. Its camera also needs a clear view of the tag it came to inspect.</p>
 
+</div>
+<div class="scene">
+<canvas width="1800" height="720" role="img" aria-label="A camera pivots to find tags on boxes" data-label-ko="상자의 태그를 찾는 회전 카메라" data-scene="patrol"></canvas>
+<button type="button" aria-label="Pause animation">Ⅱ</button>
 </div>
 <aside class="flow"><span data-ko="경로 계획">Plan the route</span><b aria-hidden="true">→</b><span data-ko="카메라 조준">Aim the camera</span><b aria-hidden="true">→</b><span data-ko="태그 검출">Detect the tag</span></aside>
 <section><h2 data-ko="경로 계획">Navigation</h2><p data-ko="순찰 시스템에 전역 경로 계획을 통합했습니다. 로봇은 계획한 경로를 따라 점검 지점 사이를 이동하고, 카메라는 각 지점에서 점검 대상을 포착합니다.">I integrated global path planning into the patrol system. The planner handles travel between inspection locations, while the camera handles the detail that matters at each location.</p></section>
