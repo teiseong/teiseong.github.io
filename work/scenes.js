@@ -7,7 +7,7 @@ const motion=matchMedia('(prefers-reduced-motion: reduce)')
 const {sin,cos,PI,floor}=Math, tau=2*PI
 const ink='#102e39',mint='#75efd0',white='#fffdf5',gold='#ffb645'
 const images={}
-const assets={coegent:['stand','step','stride','tee/kneel'],teleoperation:['step','stand','stride']}
+const assets={coegent:['stand'],teleoperation:['step','stand','stride']}
 function rect(x,y,w,h,r,color){
  ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()
 }
@@ -42,24 +42,34 @@ function robot(t,x,y,h,dir){
  sprite(['step','stand','stride','stand'][floor(t*9)%4],x,y+2*sin(27*t),h,dir)
 }
 function coegent(t){
- sky('#84d5dc','#fff2ce')
- dot(163,128,88,'#ffedb9')
- for(let j=0;j<2;j++)for(let i=0;i<33;i++){
-  const x=(i*42+6*sin(t*.5+j))-50,h=24+Math.abs(sin(i*7.24+j))*67
-  rect(x,200-h+j*40,39,h+25,3,j?'#64a8ac':'#98c8c6')
- }
- rect(0,221,900,140,0,'#e1eddb')
- for(let i=0;i<14;i++)line(i*90-80,221,i*120-260,360,'#bfd9cf')
- for(let i=0;i<4;i++)line(0,234+i*i*13,900,234+i*i*13,'#bfd9cf')
- const phase=t*tau/10,x=345-212*cos(phase)
- ctx.setLineDash([6,12]);line(114,296,598,296,'#228678',4);ctx.setLineDash([])
- dot(598,296,12,white);dot(598,296,8,'#ef8b26')
- robot(t,x,296,139,sin(phase)>0?-1:1)
- oval(731,300,123,14,'#12253830');sprite('tee/kneel',732,309,278)
- layer(484,71+4*sin(t*2),0,()=>{
-  rect(-123,-36,246,72,33,ink);text(ko?'이리 와':'Come here',-15,12,33,white)
-  for(let i=0;i<5;i++){let h=7+22*Math.abs(sin(5*t+i));rect(72+i*7,-h/2,4,h,2,mint)}
- })
+ sky('#9adad7','#fff2ce')
+ rect(0,258,900,102,0,'#daece2')
+ for(let i=0;i<14;i++)line(i*90-80,258,i*120-260,360,'#bfd9cf')
+ for(let i=0;i<4;i++)line(0,265+i*i*10,900,265+i*i*10,'#bfd9cf')
+ const u=t%8
+ const ease=(a,b)=>.5-.5*cos(PI*Math.max(0,Math.min(1,(u-a)/(b-a))))
+ const reach=ease(.3,1.6),lift=ease(2,3),move=ease(3,4.5),back=ease(5.4,7.6)
+ const x=468+47*reach+137*move-184*back,y=100+68*reach-85*lift+17*back
+ oval(276,310,165,17,'#12253830');sprite('stand',276,310,214,-1)
+ rect(222,116,88,16,6,ink)
+ rect(243,83,46,36,8,'#31617a')
+ const elbow=359+move*82-back*82
+ function joint(a,b){dot(a,b,18,ink);dot(a,b,11,gold);dot(a,b,5,ink)}
+ function link(a,b,c,d){line(a,b,c,d,ink,26);line(a,b,c,d,'#f7bb55',16)}
+ link(266,93,elbow,39);link(elbow,39,x,y-28)
+ joint(266,93);joint(elbow,39);joint(x,y-28)
+ rect(463,216,326,21,6,'#396377')
+ for(const leg of [478,754])rect(leg,237,18,77,3,ink)
+ rect(585,153,134,63,9,'#185258')
+ const gap=34-11*ease(1.6,2)+11*ease(4.5,4.9)
+ line(x-gap,y,x+gap,y,ink,9);line(x,y-26,x,y,ink,11)
+ for(const side of [-1,1])line(x+gap*side,y,x+gap*side,y+32,ink,8)
+ ctx.globalAlpha=1-ease(6,6.5)
+ rect(515+137*move-19,178-85*lift+84*ease(4.9,5.55),38,38,7,'#ee633a')
+ ctx.globalAlpha=ease(7,7.6);rect(496,178,38,38,7,'#ee633a');ctx.globalAlpha=1
+ rect(585,170,134,46,8,'#27847a');rect(577,161,150,15,6,'#47ab96')
+ if(u>5.5&&u<7){line(638,190,648,200,white,5);line(648,200,666,182,white,5)}
+ text(ko?'구상도':'Concept',124,54,25,ink)
 }
 function slam(t){
  sky('#091e2d','#124a50');grid('#ffffff0f')
